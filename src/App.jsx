@@ -21,18 +21,18 @@ function App() {
 
   return (
     <div className="min-h-screen bg-surface font-sans text-ink">
-      {/* Header */}
+
       <header className="border-b border-zinc-200 bg-white">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           <a href="#" className="flex items-center gap-3">
-            <img src={cameraIcon} alt="" className="size-8 object-contain" />
+            <img src={cameraIcon} alt="Icon PhotoStore" className="size-8 object-contain" />
             <p className="text-xl font-bold">PhotoStore</p>
           </a>
 
           <div className="flex items-center gap-3">
-            <span className="rounded-lg border border-zinc-200 px-3 py-2 text-sm font-medium">
+            <p className="rounded-lg border border-zinc-200 px-3 py-2 text-sm font-medium">
               Cart ({cartCount})
-            </span>
+            </p>
 
             <button
               type="button"
@@ -45,7 +45,6 @@ function App() {
         </nav>
       </header>
 
-      {/* Hero / Intro */}
       <section className="px-4 py-14 text-center">
         <h1 className="font-display text-3xl font-bold md:text-5xl">
           PhotoStore, the best quality !
@@ -55,7 +54,6 @@ function App() {
         </p>
       </section>
 
-      {/* Grille des appareils photo (4 par ligne sur grand écran) */}
       <section className="mx-auto max-w-7xl px-4 pb-16">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {CAMERAS.map((camera) => (

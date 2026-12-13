@@ -3,8 +3,8 @@
 @theme {
   
   /* Colours → bg-brand, text-brand… */
-  --color-brand: #6d28d9;
-  --color-brand-light: #a78bfa;
+--color-brand: #f97316;
+  --color-brand-dark: #ea580c;
 
   /* Typography → font-display */
   --font-display: "Poppins", sans-serif;

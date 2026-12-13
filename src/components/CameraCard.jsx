@@ -2,14 +2,12 @@ export default function CameraCard({ camera, isLiked, onLike, onAddToCart }) {
   return (
     <article className="flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
       <div>
-        {/* Photo */}
         <img
           src={camera.image}
           alt={camera.name}
           className="h-48 w-full object-cover"
         />
 
-        {/* Titre + Like */}
         <div className="p-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-bold">{camera.name}</h2>
@@ -28,12 +26,11 @@ export default function CameraCard({ camera, isLiked, onLike, onAddToCart }) {
         </div>
       </div>
 
-      {/* Bouton Add to cart */}
       <div className="p-4 pt-0">
         <button
           type="button"
           onClick={() => onAddToCart()}
-          className="w-full cursor-pointer rounded-lg bg-brand py-2 font-semibold text-white hover:bg-brand-dark"
+          className="w-full cursor-pointer rounded-lg bg-brand py-2 font-semibold text-white hover:bg-brand-dark active:bg-amber-700 active:scale-95"
         >
           Add to cart
         </button>
