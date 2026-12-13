@@ -1,16 +1,36 @@
-# React + Vite
+# PhotoStore
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This is a responsive landing page for an online camera store built with **React**, **Vite**, and **Tailwind CSS v4**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## AI Usage
 
-## React Compiler
+- **Tools used:** Gemini
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Parts developed with AI:**
 
-## Expanding the Oxlint configuration
+- Setting up the hero section, responsive grid (`grid-cols-1 md:grid-cols-2 lg:grid-cols-4`), and footer layout with beginner-friendly Tailwind CSS utility classes.
+- Implementing the `active:` click feedback on the **Add to cart** button and wiring the `dark:` variant with `@custom-variant dark` and `document.documentElement.classList.toggle('dark')`.
+- Structuring the `CameraCard` component and separating camera items into `src/data/cameras.js`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Parts written by hand:**
+
+- Initial header bar, brand icon in `src/assets/camera.png`, and custom theme tokens in `src/index.css`.
+- Finalizing store copy, testing responsive breakpoints, and managing Git commits.
+
+- **Prompts Example:**
+
+1. *"Currently, clicking the "Add to cart" button works (it increments the counter  +1). I would like to add a color change to the button upon clicking (:active) to let the user know that the action is working."*
+
+2. *"For dark mode, I want you to add functions using the `:dark` token on every HTML tag."*
+
+---
+
+## Autopsy
+
+Problems Encountered:
+- **Tailwind utility class syntax:** At first, I struggled with the syntax because I did not know the shorthand classes, but after seeing a few examples, I understood how they work and now it is clear.
+  **Decision made:** Practiced reading and applying basic layout, spacing, and responsive classes step by step across the header, grid, cards, and footer.
+- **Dark mode on cards:** Toggling `dark` on `document.documentElement` updated the main page background, while `CameraCard` stayed light until `dark:` utility classes were added to the card container and text elements.
+  **Decision made:** Added `@custom-variant dark (&:where(.dark, .dark *));` in `src/index.css` and matching `dark:` classes on `CameraCard` so cards switch cleanly with the page.
